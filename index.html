@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滑翔机俱乐部管理系统</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>滑翔机俱乐部管理系统</h1>
+        <nav>
+            <button class="nav-btn active" data-tab="aircraft">飞机档案</button>
+            <button class="nav-btn" data-tab="plans">飞行计划</button>
+            <button class="nav-btn" data-tab="stats">统计报表</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="tab-aircraft" class="tab active">
+            <div class="card">
+                <div class="card-header">
+                    <h2>添加 / 更新飞机</h2>
+                </div>
+                <form id="aircraft-form" class="form">
+                    <div class="form-row">
+                        <label>机号
+                            <input type="text" name="tail_number" required placeholder="例如 B-0001">
+                        </label>
+                        <label>类型
+                            <select name="aircraft_type" required>
+                                <option value="单座">单座</option>
+                                <option value="双座">双座</option>
+                                <option value="教练机">教练机</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>状态
+                            <select name="status" required>
+                                <option value="适航">适航</option>
+                                <option value="维修中">维修中</option>
+                                <option value="停飞">停飞</option>
+                            </select>
+                        </label>
+                        <label>最近维护日期
+                            <input type="date" name="last_maintenance_date" required>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">新增飞机</button>
+                        <button type="button" id="update-aircraft-btn" class="btn btn-secondary">更新选中</button>
+                        <button type="reset" class="btn btn-ghost">清空</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>飞机列表</h2>
+                </div>
+                <div class="table-wrap">
+                    <table id="aircraft-table">
+                        <thead>
+                            <tr>
+                                <th>机号</th>
+                                <th>类型</th>
+                                <th>状态</th>
+                                <th>最近维护日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-plans" class="tab">
+            <div class="card">
+                <div class="card-header">
+                    <h2>申请飞行计划</h2>
+                </div>
+                <form id="plan-form" class="form">
+                    <div class="form-row">
+                        <label>申请人昵称
+                            <input type="text" name="applicant_nickname" required placeholder="例如 张三">
+                        </label>
+                        <label>申请人手机
+                            <input type="tel" name="applicant_phone" required placeholder="11位手机号" pattern="[0-9]{11}">
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>飞机机号
+                            <select name="tail_number" id="plan-aircraft-select" required>
+                                <option value="">-- 请选择（仅适航飞机）--</option>
+                            </select>
+                        </label>
+                        <label>飞行类型
+                            <select name="flight_type" required>
+                                <option value="训练">训练</option>
+                                <option value="体验">体验</option>
+                                <option value="竞技">竞技</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>计划开始
+                            <input type="datetime-local" name="plan_start" required>
+                        </label>
+                        <label>计划结束
+                            <input type="datetime-local" name="plan_end" required>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">提交申请</button>
+                        <button type="reset" class="btn btn-ghost">清空</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>飞行计划列表</h2>
+                </div>
+                <div class="table-wrap">
+                    <table id="plans-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>申请人</th>
+                                <th>机号</th>
+                                <th>计划时段</th>
+                                <th>类型</th>
+                                <th>状态</th>
+                                <th>实际起飞</th>
+                                <th>实际降落</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-stats" class="tab">
+            <div class="card">
+                <div class="card-header">
+                    <h2>本月各飞行类型统计</h2>
+                </div>
+                <div id="flight-type-stats" class="stats-grid"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>单机本月飞行统计</h2>
+                    <select id="stats-aircraft-select">
+                        <option value="">-- 选择飞机 --</option>
+                    </select>
+                </div>
+                <div id="aircraft-stats" class="stats-box">请选择飞机查看统计</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
